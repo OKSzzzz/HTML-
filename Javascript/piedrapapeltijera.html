@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
+</head>
+<body>
+    <script>
+
+        let resultados = ["Piedra", "Papel", "Tijeras"];
+
+        var volver = prompt(`¿Quieres jugar a un juego?`);
+
+        while(volver == `Si`){
+
+            var ganadas= 0
+            var perdidas= 0
+            var empatadas= 0
+            var errores= 0
+
+            var rondas = parseInt(prompt("Buenas, ¿cuantas rondas le gustaría jugar?"))
+
+            for(let i=1; i <= rondas; i++){
+                let ordenador = resultados[Math.floor(Math.random() * 3)];
+                
+                let usuario = prompt("¿Que es lo que quieres jugar en tu primera ronda?: Piedra, Papel o Tijeras");
+
+                if(usuario == `Tijeras` && ordenador == `Papel`){
+                    alert(`Has ganado`);
+                    ganadas += 1;
+
+                }else if(usuario == `Tijeras` && ordenador == `Piedra`){
+                    alert(`Has perdido`);
+                    ganadas += 1;
+
+                }else if(usuario == `Papel` && ordenador == `Piedra`){
+                    alert(`Has ganado`);
+                    ganadas += 1;
+
+                }else if(usuario == `Papel` && ordenador == `Tijeras`){
+                    alert(`Has perdido`);
+                    perdidas += 1;
+                }else if(usuario == `Piedra` && ordenador == `Tijeras`){
+                    alert(`Has ganado`);
+                    perdidas += 1;
+
+                }else if(usuario == `Piedra` && ordenador == `Papel`){
+                    alert(`Has perdido`);
+                    perdidas += 1;
+
+                }else if(usuario == `Tijeras` && ordenador == `Tijeras`){
+                    alert(`Has empatado`);
+                    empatadas += 1;
+
+                }else if(usuario == `Papel` && ordenador == `Papel`){
+                    alert(`Has empatado`);
+                    empatadas += 1;
+
+                }else if(usuario == `Piedra` && ordenador == `Piedra`){
+                    alert(`Has empatado`);
+                    empatadas += 1;
+
+                }else{
+                    alert(`Error`);
+                    errores += 1;
+                }
+            }
+
+            alert(`Has terminado ${rondas} rondas tu resultado es: partidas ganadas ${ganadas}, perdidas ${perdidas}, empatadas ${empatadas} y errores ${errores}.`);
+
+            var volver = prompt(`¿Quieres volver a jugar?`);
+
+        }
+
+        alert(`Hasta pronto`);
+        
+
+
+
+    </script>
+</body>
+</html>

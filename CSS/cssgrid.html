@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Grid</title>
+
+    <style>
+        .comtenedor{
+            background-color: blue;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: auto auto auto;
+            
+        }
+        .item{
+            background-color: burlywood;
+            border: 1px solid black;
+            padding: 20px;
+            text-align: center;
+            font-size: 30px;
+        }
+    </style>
+
+</head>
+<body>
+    <h1>CCS Grid</h1>
+
+    <p>
+        CSS Grid nos ofrece un sistema de diseño en CUADRICULA.
+    </p>
+
+    <p>
+        Un diseño de CSS Grid debe tener un elemento padre con la propiedad display en grid o inline-grid. 
+    </p>
+
+    <p>
+        Los elemento secundarios directos del contenedor de las cuadriculas se convierten automáticamente en elementos de la cuadricula.
+    </p>
+
+    <div class="contenedor">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+        <div class="item">6</div>
+        <div class="item">7</div>
+        <div class="item">8</div>
+        <div class="item">9</div>
+        <div class="item">10</div>
+
+    </div>
+
+</body>
+</html>

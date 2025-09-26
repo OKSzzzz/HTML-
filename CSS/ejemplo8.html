@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seudoclases</title>
+
+    <style>
+        a:link{
+            color: red;
+        }
+
+        a:visited{
+            color: aquamarine;
+        }
+
+        a:hover{
+            color: blueviolet;
+        }
+
+        a:active{
+            color: black;
+        }
+
+        .cualquiera{
+            background-color: blueviolet;
+            color: tomato;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .cualquiera:hover{
+            background-color: aqua;
+            padding: 40px;
+        }
+
+        article{
+            background-color: yellow;
+            display: none;
+        }
+
+        div:hover article{
+            display: block;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Seudoclase</h1>
+    <p>Se utiliza para definir un estado especial de un elemento</p>
+
+    <ul>Ejemplos aplicación
+        <li>Dar estilo a un elemento cuando un usuario mueve el mouse sobre él</li>
+        <li>Diseña de forma diferente los enlaces visitados y no visitados</li>
+        <li>Dar estilo a un elemento cuando recibe el foco</li>
+        <li>Estilo de formularios</li>
+    </ul>
+
+    <h2>Dando estilo a un link dependiendo de su estado</h2>
+    <a href="ejemplo7.html" target="_blank">Este es el enlace</a>
+
+    <div class="cualquiera">
+        <P>Pasa el ratón sobre mí</P>
+    </div>
+
+    <div>Pasa el cursor este elemento DIV para mostrar el articulo
+        <article>Soy el articulo</article>
+    </div>
+
+    <section>
+        <p>Párrafo 1</p>
+        <p>Párrafo 2</p>
+        <article id="art">
+            <p>Parrafo 3</p>
+            <p>Parrafo 4</p>
+        </article>
+    </section>
+
+</body>
+</html>

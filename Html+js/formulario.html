@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+    
+    <style>
+        
+    </style>
+
+    <script>
+
+        function fcalculo1(formulario){
+
+            var x = parseInt(formulario.n1.value);
+            var y = parseInt(formulario.n2.value);
+            var calculo = formulario.mayormenor.value;
+
+            if(calculo == "ninguno") (alert("selecciona una operación"));
+
+            if(x == "" || isNaN(x)) (alert("El campo uno está vacio no es un número"));
+
+            if(y == "" || isNaN(y)) (alert("El campo dos está vacio no es un número"));
+
+            if(calculo == "mayor"){
+                if (x > y) {
+                    alert(`El numero ${x} es mayor que ${y}`);
+                }
+
+                else{
+                    alert(`El numero ${y} es menor que ${x}`);
+                }
+            }
+
+            else if (calculo == "menor"){
+                if(x > y){
+                    
+                }
+            }
+
+        }
+
+        function fcalculo2(formulario){
+            var X= parseInt(formulario.caja.value)
+            var Y= parseInt(formulario.caja2.value)
+            var iguales = parseInt ();
+            var medio = parseInt ();
+        }
+    </script>
+</head>
+<body>
+    <form name="formulario">
+        <div id="menor o mayor">
+            <input type="radio" name="mayormenor" value="ninguno" checked>
+            <label for="text">Ninguna operación</label><br>
+
+            <input type="radio" name="mayormenor" value="mayor">
+            <label for="text">Calcular el mayor</label><br>
+
+            <input type="radio" name="mayormenor" value="menor">
+            <label for="text">Calcular el menor</label><br>
+
+            <input type="button" name="boton" value="Calcular" onclick="fcalculo1(formulario)"><br><br>
+        
+        </div>
+
+        <div id="n1n2">
+            <input type="text" name="n1">N1 <br><br>
+            <input type="text" name="n2">N2 <br><br>
+        </div>
+
+        <hr>
+        <div id="son iguales punto medio">
+            <input type="checkbox" name="decidir y calcular" value="calculos">
+            <label for="text">Decidir si son iguales</label><br>
+
+            <input type="checkbox" name="decidir y calcular" value="calculos">
+            <label for="text">Calcular el punto medio</label><br>
+
+            <input type="button" name="boton2" value="Calcular"><br><br>
+
+            <input type="text" name="N1">N1  <br><br>
+            <input type="text" name="N2">N2 <br><br>
+
+        </div>
+
+    </form>
+</body>
+</html>

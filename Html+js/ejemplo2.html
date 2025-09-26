@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function corregir(formulario){
+            var txtnombre = parseInt (formulario.txtnombre.value);
+            var lstcurso = formulario.lstcurso.value;
+            var optespana = formulario.optespana.value;
+            var optfrancia = formulario.optfrancia.value;
+            var optitalia = formulario.optitalia.value;
+            var aciertos = 0;
+
+            if(txtnombre == "" || /\d/.test(txtnombre)) {
+            alert("Introduce tu nombre");
+            return false;
+            }
+            if(lstcurso == "0") {
+            alert("Introduce tu curso correspondiente");
+            return false;
+            }
+            if(optespana == ""){ 
+            alert("Selecciona una respuesta");
+            return false;
+            } 
+            if(optfrancia == ""){ 
+            alert("Selecciona una respuesta");
+            return false;
+            } 
+            if(!optitalia){ 
+            alert("Selecciona una respuesta");
+            return false;
+            } 
+
+            if (formulario.optespana.value == "madrid") aciertos++;
+            if (formulario.optfrancia.value == "paris") aciertos++;
+            if (formulario.optitalia.value == "roma") aciertos++;
+
+
+            alert(`Has acertado ${aciertos} de 3`)
+
+        }
+
+        function mostrarRespuesta(formulario){
+
+            ventana = window.open("ecu&media.html");
+            ventana.document.write("Las repuestas son: 1.Madrid 2.París 3.Roma");
+        }
+
+
+    </script>
+</head>
+<body>
+
+    <form name="formulario">
+        <table cellspacing="5">
+            <td>Nombre <input type="text" name="txtnombre">
+            <td>
+                <select name="lstcurso">
+                    <option value="0">Seleccione curso</option>
+                    <option value="1A">1ªA</option>
+                    <option value="1B">1ªB</option>
+                    <option value="2A">2ªA</option>
+                    <option value="2B">2ªB</option>
+                </select>
+            </td>    
+
+            <tr>
+                <td colspan="3">1.Capital de España</td><hr>
+            <tr>
+
+                <td><input type="radio" name="optespana" value="madrid">Madrid</td>
+                <td><input type="radio" name="optespana" value="barcelona">Barcelona</td>
+                <td><input type="radio" name="optespana" value="sevilla">Sevilla</td>
+
+
+
+
+            </tr>
+            </tr>
+
+            <tr>
+                <td colspan="3">2.Capital de Francia</td><hr>
+            <tr>
+
+                <td><input type="radio" name="optfrancia" value="niza">Niza</td>
+                <td><input type="radio" name="optfrancia" value="paris">París</td>
+                <td><input type="radio" name="optfrancia" value="lyon">Lyon</td>
+
+                
+
+
+            </tr>
+            </tr>
+
+            <tr>
+                <td colspan="3">3.Capital de Italia</td><hr>
+            <tr>
+
+                <td><input type="radio" name="optitalia" value="florencia">Florencia</td>
+                <td><input type="radio" name="optitalia" value="roma">Roma</td>
+                <td><input type="radio" name="optitalia" value="pisa">Pisa</td>
+
+                
+
+
+            </tr>
+            </tr>
+
+            <tr>
+                <td><input type="button" value="Corregir" onclick="corregir(formulario)"></td>
+                <td><input type="reset" value="Restablecer"></td>
+                <td><input type="button" value="Respuestas" onclick="mostrarRespuesta(formulario)"></td>
+            </tr>
+        </table>
+
+        <br>
+        (1 p) El campo txtnombre y el desplegable lstcurso deben estar rellenados
+        (3 p) El botón "Corregir" debe mostrar un mensaje informando de la cantidad de aciertos
+        (1 p) El botón "Respuestas" debe mostrar una ventana en la que aparezcan las soluciones tipo:
+            1. Madrid
+            2. París 
+            3. Roma
+    </form>
+    
+</body>
+</html>

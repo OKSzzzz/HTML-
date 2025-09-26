@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperatura</title>
+</head>
+<body>
+    <script>
+        let temp=parseInt(prompt('Introduce la temperatura')) ;
+
+        if(temp>=-5 && temp<=10){
+            alert(`Hace frio y la temperatura es de ${temp} grados`)
+        }else if(temp>10 && temp<=25){
+            alert(`Hace buen tiempo y la temperatura es de ${temp} grados`)
+        }else if (temp<-5 || temp>25){
+            alert(`Esto es horrible no se puede vivir`)
+        }else{
+            alert(`el dato no es correcto`)
+        }
+       
+        
+
+       
+    </script>
+    
+</body>
+</html>

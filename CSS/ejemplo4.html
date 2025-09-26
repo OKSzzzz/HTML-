@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selector hijo</title>
+
+    <style>
+        section > article{
+            color: green;
+            font-size: 24px;
+        }
+
+        div > p{
+            color: black;
+            text-align: center;
+            background-color: yellow;
+        }
+
+        p > span{
+            color: red;
+            background-color: aquamarine;
+        }
+
+        section > h2 , div > h2{
+            color: greenyellow;
+            background-color: black;
+        }
+
+        
+
+    </style>
+
+</head>
+<body>
+    <h1>Selector hijo</h1>
+    <section>
+        <h2>Subheading 1</h2>
+        <div>
+            <article>Articulo que esta dentro de un div y que este está dentro de una sección</article>
+        </div>
+    </section>
+    <section>
+        <article>Articulo que es un hijo directo del elemento sección</article>
+        <div>
+            <p><span>Ejemplo Span</Span> Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur temporibus, ducimus officiis obcaecati earum architecto voluptatibus aspernatur praesentium voluptate, laborum suscipit! Recusandae aperiam molestias veritatis. Porro ab voluptatem natus possimus!</p>
+
+        </div>
+    </section>
+    <div>
+        <h2>Subheading 2</h2>
+    </div>
+</body>
+</html>

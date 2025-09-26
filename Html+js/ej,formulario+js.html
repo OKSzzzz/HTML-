@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio</title>
+
+    <script>
+        function fcalculo(formulario){
+            var a = parseInt(formulario.a.value);
+            var b = parseInt(formulario.b.value);
+            var c = parseInt(formulario.c.value);
+            var nada = formulario.nada.checked;
+            var segundo = formulario.segundo.checked;
+            var media = formulario.media.checked;
+
+            if(a == "" || isNaN(a)) {
+            alert("El campo uno está vacio no es un número");
+            }
+            if(b == "" || isNaN(b)) {
+            alert("El campo dos está vacio no es un número");
+            }
+            if(c == "" || isNaN(c)){ 
+            alert("El campo dos está vacio no es un número");
+            }    
+            if(nada) {
+            alert("selecciona una operación");
+            }
+
+            
+
+            if (segundo) {
+            const discriminante = b * b - 4 * a * c;
+                if (discriminante > 0) {
+                    const solucion1 = (-b + Math.sqrt(discriminante)) / (2 * a);
+                    const solucion2 = (-b - Math.sqrt(discriminante)) / (2 * a);
+                    ventana = window.open("ecu&media.html");
+                    ventana.document.write(`Las soluciones son: ${solucion1} y ${solucion2}`);
+                    
+                } else if (discriminante == 0) {
+                    const solucion = -b / (2 * a);
+                    ventana = window.open("ecu&media.html");
+                    ventana.document.write(`La solución única es: ${solucion}`);
+                } else {
+                    ventana = window.open("ecu&media.html");
+                    ventana.document.write("La ecuación no tiene soluciones reales.");
+                }
+            }
+
+            if(media){
+                var media = (a + b + c)/3;
+                ventana = window.open("ecu&media.html")
+                ventana.document.write(`La media de ${a}, ${b} y ${c} son ${media}`)
+            }
+
+
+        }
+
+    </script>
+
+</head>
+<body>
+    <form name="formulario">
+
+        <div id="n1n2">
+            a <input type="text" name="a"> <br><br>
+            b <input type="text" name="b"> <br><br>
+            c <input type="text" name="c"> <br><br>
+        </div>
+
+        <div id="son iguales punto medio">
+            <input type="checkbox" name="nada" value="calculos">
+            <label for="text">Ninguna operación</label><br>
+
+            <input type="checkbox" name="segundo" value="calculos">
+            <label for="text">Calcular ecuación de segundo grado</label><br>
+
+            <input type="checkbox" name="media" value="calculos">
+            <label for="text">Calcular la media</label><br>
+
+            <input type="button" name="boton" value="Calcular" onclick="fcalculo(formulario)"><br><br>
+
+        </div>
+
+    </form>
+</body>
+</html>

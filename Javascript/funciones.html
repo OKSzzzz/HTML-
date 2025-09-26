@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funciones de cambio de temperatura</title>
+</head>
+<body>
+    <script>
+
+        let tutemp = prompt('¿Qué temperatura quieres tranformar Farenheit o Kelvin o Celsius?')
+        let temperatura = parseInt (prompt('¿Qué temperatura quieres transformar?'));
+
+        if(tutemp == "Celsius"){
+            let tipo = prompt('¿En qué temperatura quieres convertirlo Farenheit o Kelvin?');
+            if(tipo == "Farenheit"){
+            alert (`La temperatura en farenheit es ${CelsiustoFarenheit(temperatura)}`)
+            }
+            else if (tipo == "Kelvin"){
+            alert (`La temperatura en kelvin es ${CelsiustoKelvin(temperatura)}`)
+            }
+            else{
+                alert(`Error`);
+            }
+        }
+
+        if(tutemp == "Farenheit"){
+            let tipo = prompt('¿En qué temperatura quieres convertirlo Kelvin o Celsius?');
+            if(tipo == "Celsius"){
+            alert (`La temperatura en farenheit es ${FarenheittoCelsius(temperatura)}`)
+            }
+            else if (tipo == "Kelvin"){
+            alert (`La temperatura en kelvin es ${FarenheittoKelvin(temperatura)}`)
+            }
+            else{
+                alert(`Error`);
+            }
+        }
+        
+        if (tutemp == "Kelvin"){
+            let tipo = prompt('¿En qué temperatura quieres convertirlo Farenheit o Celsius?');
+            if(tipo == "Farenheit"){
+            alert (`La temperatura en farenheit es ${KelvintoFarenheit(temperatura)}`)
+            }
+            else if (tipo == "Celsius"){
+            alert (`La temperatura en kelvin es ${KelvintoCelsius(temperatura)}`)
+            }
+            else{
+                alert(`Error`);
+            }
+        }
+
+        else{
+            alert(`Error`);
+        };
+
+        function CelsiustoFarenheit(temperatura){
+            return temperatura * 1.8 + 32 ;
+        }
+
+        function CelsiustoKelvin(temperatura){
+            return temperatura + 273.15 ;
+        }
+
+        function FarenheittoCelsius(temperatura){
+            return temperatura - 32 * 5/9 ;
+        }
+
+        function FarenheittoKelvin(temperatura){
+            return temperatura - 32 * 5/9 + 273.15 ;
+        }
+
+        function KelvintoCelsius(temperatura){
+            return temperatura - 273.15 ;
+        }
+
+        function KelvintoFarenheit(temperatura){
+            return temperatura - 273.15 * 9/5 + 32 ;
+        }
+
+    </script>
+</body>
+</html>

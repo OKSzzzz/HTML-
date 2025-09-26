@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+</head>
+<style>
+    form, fieldset{
+        color: cornflowerblue;
+    }
+    form{
+        text-align: center;
+    }
+    #Producto{
+        position: absolute;
+        width: 350px;
+        text-align: center;
+    }
+    #Cantidad{
+        position: relative;
+        width: 380px;
+        height: 80px;
+        text-align: center;
+        left: 400px;
+    }
+    #number{
+        width: 50px;
+    }
+    #Selecciona{
+        background-color: cornflowerblue;
+    }
+</style>
+<body>
+    <fieldset>
+        <form>
+            <legend><h2>Formulario de reserva</h2></legend>
+
+            <br>
+
+            <label for="date">Fecha del evento</label>
+            <input type="date" id="date" name="date">
+
+            <label for="email">Mail del contacto:</label>
+            <input type="email" id="email" name="email" selected="xxx@gmail.com">
+
+            <br><br>
+
+            <label for="text">Observaciones</label>
+            <input type="text">
+
+            <label for="range">Hora aproximada de entrega</label>
+            <input type="range" id="range" name="range">
+            
+
+            <br><br>
+
+            <fieldset id="Producto">
+                <legend>Producto</legend>
+
+                <label for="option">Producto 1...........</label>
+                <input type="radio" id="Producto 1" name="Producto 1" value="Producto 1"><br>
+
+                <label for="option">Producto 1...........</label>
+                <input type="radio" id="Producto 2" name="Producto 2" value="Producto 2"><br>
+
+                <label for="option">Producto 3...........</label>
+                <input type="radio" id="Producto 3" name="Producto 3" value="Producto 3">
+
+            </fieldset>
+            <fieldset id="Cantidad">
+                <legend>Cantidad de extras</legend>
+
+                <input type="checkbox" id="Extra 1" name="Extra 1" value="Extra 1">
+                <label for="option">Extra 1 (3€) </label>
+                <input type="number" id="number" name="number">
+
+                <input type="checkbox" id="Extra 3" name="Extra 3" value="Extra 3">
+                <label for="option">Extra 3 (3€) </label>
+                <input type="number" id="number" name="number"><br>
+
+                <input type="checkbox" id="Extra 2" name="Extra 2" value="Extra 2">
+                <label for="option">Extra 2 (1€) </label>
+                <input type="number" id="number" name="number">
+
+                <input type="checkbox" id="Extra 4" name="Extra 4" value="Extra 4">
+                <label for="option">Extra 4 (2€) </label>
+                <input type="number" id="number" name="number"><br>
+
+            </fieldset><br>
+
+            <label>Localidad de entrega</label>
+            <select name="Selecciona la localidad de entrega en Madrid" id="Selecciona">
+                <option selected>Selecciona la localidad de entrega en Madrid</option>
+                <option>Leganés</option>
+                <option>Parla</option>
+                <option>Pinto</option>
+            </select><br><br>
+
+            <label><input type="checkbox"></label>
+        </form>
+    </fieldset>
+</body>
+</html>

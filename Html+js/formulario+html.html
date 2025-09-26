@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+    
+    <style>
+        
+    </style>
+
+    <script>
+
+        function fcalculo1(formulario){
+
+            var x = parseInt(formulario.n1.value);
+            var y = parseInt(formulario.n2.value);
+            var calculo = formulario.calculos.value;
+
+            if(x == "" || isNaN(x)) (alert("El campo uno está vacio no es un número"));
+
+            if(y == "" || isNaN(y)) (alert("El campo dos está vacio no es un número"));
+
+            if(calculo == "suma"){
+                var suma = x + y
+                ventana = window.open ("resultado.html");
+                ventana.document.write (`La suma de ${x} + ${y} es igual a ${suma}`)
+            }
+
+            if(calculo == "resta"){
+                var resta = x - y
+                ventana = window.open ("resultado.html");
+                ventana.document.write (`La resta de ${x} - ${y} es igual a ${resta}`)
+            }
+
+            if(calculo == "multiplicacion"){
+                var multiplicacion = x * y
+                ventana = window.open ("resultado.html");
+                ventana.document.write (`La multiplicación de ${x} * ${y} es igual a ${multiplicacion}`)
+            }
+
+            if(calculo == "division"){
+                var division = x / y
+                ventana = window.open ("resultado.html");
+                ventana.document.write (`La división de ${x} / ${y} es igual a ${division}`)
+            }
+
+        }
+
+        function fcalculo2(formulario){
+            var x = parseInt(formulario.N1.value)
+            var y = parseInt(formulario.N2.value)
+            var igual = formulario.iguales.checked;
+            var medio = formulario.medio.checked;
+
+            if(x == "" || isNaN(x)) (alert("El campo uno está vacio no es un número"));
+
+            if(y == "" || isNaN(y)) (alert("El campo dos está vacio no es un número"));
+
+            if(igual){
+                if (x == y){
+                    ventana = window.open("resultado.html");
+                    ventana.document.write(`${x} y ${y} son iguales`)
+                }
+
+                else{
+                    alert(`Los números ${x} y ${y} no son iguales`)
+                }
+            }
+
+            if (medio){
+                var medio = (x + y)/2
+                ventana = window.open("resultado.html");
+                ventana.document.write(`El medio de ${x} y ${y} es igual a ${medio}`);
+            }
+        }
+        
+
+    </script>
+</head>
+<body>
+    <form name="formulario">
+        <div id="menor o mayor">
+            <input type="radio" name="calculos" value="suma" checked>
+            <label for="text">Suma</label><br>
+
+            <input type="radio" name="calculos" value="resta">
+            <label for="text">Resta</label><br>
+
+            <input type="radio" name="calculos" value="multiplicacion">
+            <label for="text">Multiplicación</label><br>
+
+            <input type="radio" name="calculos" value="division">
+            <label for="text">División</label><br>
+
+            <input type="button" name="boton" value="Calcular" onclick="fcalculo1(formulario)"><br><br>
+            
+            <input type="text" name="n1">N1 <br><br>
+            <input type="text" name="n2">N2 <br><br>
+
+        </div>
+
+        <hr>
+
+        <div>
+            <input type="checkbox" name="iguales" value="iguales">Decir si son iguales <br>
+            <input type="checkbox" name="medio" value="medio">Calcular el punto medio <br>
+            <input type="button" name="buton2" value="Calcular" onclick="fcalculo2(formulario)"><br><br>
+            
+            <input type="text" name="N1">N1  <br><br>
+            <input type="text" name="N2">N2 <br><br>
+        </div>

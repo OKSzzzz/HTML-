@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rectas en el Plano</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .contenedor {
+            margin: 20px;
+            border: 1px solid black;
+            padding: 20px;
+        }
+        .seccion {
+            margin-top: 20px;
+            padding: 10px;
+        }
+        .verde {
+            background-color: #99cc66;
+        }
+        .azul {
+            background-color: #66ffcc;
+        }
+        h2 {
+            margin: 0 0 10px 0;
+        }
+    </style>
+    <script>
+        function inclinacion(formulario) {
+            const nombre = formulario.nombre.value;
+            const edad = formulario.edad.value;
+            const curso = formulario.curso.value 
+            const m = formulario.m.value;
+            const n = formulario.n.value
+            const m1 = formulario.m1.value;
+            const n1 = formulario.n1.value;
+
+            if (nombre == "") {
+                alert("Introduzca su nombre.");
+                return;
+            }
+            if (edad == "") {
+                alert("Introduzca una edad.");
+                return;
+            }
+            if (curso == "") {
+                alert("Introduzca su curso.");
+                return;
+            }
+            if (m == "") {
+                alert("Introduzca la primera medida de la primera recta.");
+                return;
+            }
+            if (n == "") {
+                alert("Introduzca la segunda medida de la primera recta.");
+                return;
+            }
+            if (m1 == "") {
+                alert("Introduzca la primera medida de la segunda recta.");
+                return;
+            }
+            if (n1 == "") {
+                alert("Introduzca la segunda medida de la segunda recta.");
+                return;
+            }
+
+            if (m > 0) {
+                alert("La primera recta es creciente")
+            }
+            if (m < 0) {
+                alert("La primera recta es decreciente")
+            }
+            if (m == 0) {
+                alert("La primera recta es constante")
+            }
+
+            if (m1 > 0) {
+                alert("La segunda recta es creciente")
+            }
+            if (m1 < 0) {
+                alert("La segunda recta es decreciente")
+            }
+            if (m1 == 0) {
+                alert("La segunda recta es constante")
+            }
+        }
+
+        function tipos(formulario) {
+            const nombre = formulario.nombre.value;
+            const edad = formulario.edad.value;
+            const curso = formulario.curso.value 
+            const m = formulario.m.value;
+            const n = formulario.n.value
+            const m1 = formulario.m1.value;
+            const n1 = formulario.n1.value;
+
+            if (nombre == "") {
+                alert("Introduzca su nombre.");
+                return;
+            }
+            if (edad == "") {
+                alert("Introduzca una edad.");
+                return;
+            }
+            if (curso == "") {
+                alert("Introduzca su curso.");
+                return;
+            }
+            if (m == "") {
+                alert("Introduzca la primera medida de la primera recta.");
+                return;
+            }
+            if (n == "") {
+                alert("Introduzca la segunda medida de la primera recta.");
+                return;
+            }
+            if (m1 == "") {
+                alert("Introduzca la primera medida de la segunda recta.");
+                return;
+            }
+            if (n1 == "") {
+                alert("Introduzca la segunda medida de la segunda recta.");
+                return;
+            }
+
+            let resultado = "";
+
+            if (m == m1 && n == n1) {
+                resultado = "Las rectas son coincidentes.";
+            } else if (m == m1) {
+                resultado = "Las rectas son paralelas.";
+            } else if (m * m1 == -1) {
+                resultado = "Las rectas son perpendiculares.";
+            } else {
+                resultado = "Las rectas son secantes.";
+            }
+
+            alert(resultado);
+        }
+    </script>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>RECTAS EN EL PLANO</h1>
+        <form name="formulario">
+            <label>Nombre:</label>
+            <input type="text" id="nombre" name="nombre"><br><br>
+
+            <label for="edad">Edad:</label>
+            <input type="number" id="edad" name="edad"><br><br>
+
+            <label>Curso:</label><br>
+            <input type="radio" id="curso1a" name="curso" value="1A">
+            <label for="curso1a">Curso 1A</label><br>
+
+            <input type="radio" id="curso1b" name="curso" value="1B">
+            <label for="curso1b">Curso 1B</label><br><br>
+
+            <div class="seccion verde">
+                <h2>Primera recta: y = m*x + n</h2>
+                <label for="m">M:</label>
+                <input type="number" id="m" name="m"><br><br>
+
+                <label for="n">N:</label>
+                <input type="number" id="n" name="n"><br>
+            </div>
+
+            <div class="seccion azul">
+                <h2>Segunda recta: y1 = m1*x + n1</h2>
+                <label for="m1">M1:</label>
+                <input type="number" id="m1" name="m1"><br><br>
+
+                <label for="n1">N1:</label>
+                <input type="number" id="n1" name="n1"><br>
+            </div><br>
+            
+            <button type="button" onclick="inclinacion(formulario)">Inclinación</button>
+            <button type="button" onclick="tipos(formulario)">Tipos de rectas</button>
+        </form>
+    </div>
+</body>
+</html>
+
+

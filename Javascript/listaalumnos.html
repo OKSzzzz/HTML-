@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista</title>
+</head>
+<body>
+    <script>
+
+        let nombres = ["Jean", "Sergio", "Azdine", "Alex", "Daniel", "Fernando", "Iker", "Ivan", "Oskar", "Joel", "Anuar"];
+        let nombre = prompt("Ingrese un nombre");
+        let contador = 0;
+
+        while(!nombres.includes(nombre)){
+            nombre = prompt("El nombre que has puesto no es valido por favor ingreselo de nuevo");
+            contador += 1;
+        }
+
+        alert(`El nombre que has escrito es correcto, has hecho ${contador} intentos`);
+
+    </script>
+</body>
+</html>

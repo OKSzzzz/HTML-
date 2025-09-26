@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Pedido</title>
+    <script>
+
+       
+
+        function calculo(form1) {
+
+            var nombre = form1.nombre.value
+            var apellidos = form1.apellidos.value
+            var edad = form1.edad.value
+            var phone = form1.phone.value
+            var productos = form1.productos.value
+            var cantidad = form1.cantidad.value
+            var euros = form1.euros.value
+            var total = cantidad * euros
+
+            if ( nombre == ""  || !isNaN(nombre)){
+                alert("Introduce tu nombre");return;
+                
+            }
+            if (apellidos == "" || !isNaN(apellidos)) {
+                alert("Introduce tus apellidos");return;
+
+            }
+            if (edad<10 || form1.edad.value == "") {
+                alert("Introduce una edad mayor de 10");return;
+            }
+            if (phone == "" || form1.phone.value.length != 9) {
+                alert("Introduce tu número de teléfono");return;
+            }
+            if (productos == "nada") {
+                alert("Selecciona un producto");return;
+            }
+            if (cantidad == "nada") {
+                alert("Selecciona una cantidad");return;
+            }
+            if (euros == "0") {
+                alert("Selecciona un precio");return;
+            }
+
+            ventana = window.open("ecu&media.html");
+            ventana.document.write(`Has comprado ${cantidad} ${productos} que en total te saldría a ${total} euros`);
+            
+        }
+
+
+    </script>
+</head>
+<body>
+
+    <form name="form1">
+        <fieldset>
+            <legend>REALICE SU PEDIDO - 5 PUNTOS</legend>
+            <table cellspacing="10">
+                <tr>
+                    <td><b>Nombre</b></td>
+                    <td><input type="text" name="nombre"></td>
+                    <td><b>Apellidos</b></td>
+                    <td><input type="text" name="apellidos"></td>
+                </tr>
+                <tr>
+                    <td><b>Edad</b></td>
+                    <td><input type="number" name="edad" min="1"></td>
+                    <td><b>Teléfono</b></td>
+                    <td><input type="tel" name="phone"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><b>Producto</b>
+                        <select name="productos">
+                            <option value="nada">Seleccione producto</option>
+                            <option value="camisetas">Camisetas</option>
+                            <option value="pantalones">Pantalones</option>
+                            <option value="faldas">Faldas</option>
+                            <option value="vestidos">Vestidos</option>
+                        </select>
+                    </td>
+                    <td colspan="2"><b>Cantidad</b>
+                        <select name="cantidad">
+                            <option value="nada">Seleccione cantidad</option>
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="30">30</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3"><b>Precio</b>
+                        <input type="radio" name="euros" value="0" checked> Desconocido
+                        <input type="radio" name="euros" value="25"> 25€
+                        <input type="radio" name="euros" value="50"> 50€
+                        <input type="radio" name="euros" value="100"> 100€
+                    </td>
+                    <td>
+                        <input type="button" value="Calcular" onclick="calculo(form1)">
+                        <input type="reset" value="Restablecer">
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
+    </form>
+
+</body>
+</html>
+
